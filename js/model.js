@@ -254,7 +254,8 @@ function highlight(key) {
   needsRender = true;
 }
 
-const NAMES = Object.fromEntries(layerItems.map((li) => [li.dataset.layer, li.querySelector('.layer-name').textContent]));
+// read live, so the label follows the page language
+const layerName = (k) => layerItems.find((li) => li.dataset.layer === k)?.querySelector('.layer-name').textContent || '';
 
 layerItems.forEach((li) => {
   li.addEventListener('mouseenter', () => highlight(li.dataset.layer));
@@ -277,7 +278,7 @@ renderer.domElement.addEventListener('pointermove', (ev) => {
   if (hit) {
     const k = layerKey(hit.object.userData.layer);
     highlight(k);
-    tip.textContent = NAMES[k] || '';
+    tip.textContent = layerName(k);
     tip.style.transform = `translate(${ev.clientX - r.left + 14}px, ${ev.clientY - r.top + 14}px)`;
     tip.hidden = false;
   } else {

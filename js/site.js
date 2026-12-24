@@ -4,10 +4,12 @@
   var tbtn = document.getElementById('theme-toggle');
   function syncLabel() {
     var dark = document.documentElement.dataset.theme === 'dark';
-    tbtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    var zh = document.documentElement.lang === 'zh-CN';
+    tbtn.setAttribute('aria-label', dark ? (zh ? '切换到浅色' : 'Switch to light theme') : (zh ? '切换到深色' : 'Switch to dark theme'));
   }
   if (tbtn) {
     syncLabel();
+    document.addEventListener('langchange', syncLabel);
     tbtn.addEventListener('click', function () {
       var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
@@ -52,8 +54,9 @@
   if (copy) {
     copy.addEventListener('click', function () {
       navigator.clipboard.writeText(document.getElementById('bib').textContent).then(function () {
-        copy.textContent = 'Copied';
-        setTimeout(function () { copy.textContent = 'Copy'; }, 1800);
+        var zh = function () { return document.documentElement.lang === 'zh-CN'; };
+        copy.textContent = zh() ? '已复制' : 'Copied';
+        setTimeout(function () { copy.textContent = zh() ? '复制' : 'Copy'; }, 1800);
       });
     });
   }
