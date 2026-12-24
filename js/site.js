@@ -1,5 +1,21 @@
 // Play muted demo loops only while they are on screen.
 (function () {
+  // Light / dark theme toggle.
+  var tbtn = document.getElementById('theme-toggle');
+  function syncLabel() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    tbtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (tbtn) {
+    syncLabel();
+    tbtn.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncLabel();
+    });
+  }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var vids = document.querySelectorAll('video[data-autoplay]');
   if ('IntersectionObserver' in window) {
