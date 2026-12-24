@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio-Skin | Open-source thermostatic tactile sensor</title>
+<meta name="description" content="Bio-Skin is a low-cost, open-source tactile sensor for robot hands that measures normal force, shear force and temperature, and keeps its surface at skin temperature.">
+<meta property="og:title" content="Bio-Skin: open-source thermostatic tactile sensor">
+<meta property="og:description" content="Normal force, shear force and temperature in one 26 mm module. Under $10 in materials.">
+<meta property="og:image" content="media/img/exploded-render.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=1">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">Bio-Skin</a>
+  <nav aria-label="Sections">
+    <a href="#sensing">Sensing</a>
+    <a href="#demos">Demos</a>
+    <a href="#specs">Specs</a>
+    <a href="#build">Build</a>
+    <a href="#paper">Paper</a>
+  </nav>
+  <a class="btn btn-small" href="https://github.com/Intelligent-Dexterity-InDex-Lab/Open_Bio-Skin_Official">GitHub</a>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Bio-Skin</h1>
+    <p class="lede">A fingertip tactile sensor that feels pressure, sliding force and temperature, and keeps its own surface warm like skin.</p>
+    <p class="lede-2">Open hardware for robot hands, built from under $10 of parts.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#build">Build your own</a>
+      <a class="btn btn-ghost" href="#demos">Watch the overview</a>
+    </div>
+  </div>
+
+  <div class="hero-model">
+    <div id="model-stage" class="model-stage" aria-label="Interactive 3D exploded view of Bio-Skin. Drag to rotate, scroll to zoom.">
+      <img class="model-fallback" src="media/img/exploded-render.jpg" alt="Exploded render of the Bio-Skin layers">
+      <div id="model-tip" class="model-tip" hidden></div>
+    </div>
+    <div class="model-controls">
+      <label for="explode">Assembled</label>
+      <input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode the layers apart">
+      <span>Exploded</span>
+    </div>
+    <p class="model-hint">Drag to rotate. Point at a part to name it.</p>
+  </div>
+
+  <div class="hero-layers">
+    <h2 class="small-head">What's inside, top to bottom</h2>
+    <ol class="layer-list">
+      <li><button type="button" data-layer="surface" class="m-surface"><span class="layer-name">Contact surface</span><span class="layer-desc">Dragon Skin 10 silicone, about the size of a quarter</span></button></li>
+      <li><button type="button" data-layer="thermistor" class="m-temp"><span class="layer-name">Thermistor</span><span class="layer-desc">100 kΩ bead just under the surface</span></button></li>
+      <li><button type="button" data-layer="heater" class="m-temp"><span class="layer-name">Heating wire</span><span class="layer-desc">2 W nichrome coil that holds 30–34 °C</span></button></li>
+      <li><button type="button" data-layer="frame" class="m-shear"><span class="layer-name">Shear frame</span><span class="layer-desc">Four 20 × 12 mm piezoresistive films</span></button></li>
+      <li><button type="button" data-layer="magnets" class="m-normal"><span class="layer-name">Magnet body</span><span class="layer-desc">Five 5 × 2 mm neodymium magnets in silicone</span></button></li>
+      <li><button type="button" data-layer="springs" class="m-normal"><span class="layer-name">Springs</span><span class="layer-desc">Keep the magnet-to-sensor gap constant</span></button></li>
+      <li><button type="button" data-layer="pcb" class="m-normal"><span class="layer-name">Sensor board</span><span class="layer-desc">26 × 26 mm PCB with five Hall-effect sensors</span></button></li>
+    </ol>
+    <p class="legend"><span class="m-normal">Normal force</span><span class="m-shear">Shear force</span><span class="m-temp">Temperature</span></p>
+  </div>
+</section>
+
+<!-- ============ SENSING ============ -->
+<section id="sensing" class="section">
+  <div class="wrap">
+    <h2 class="section-head">Three senses in one 26&nbsp;mm module</h2>
+    <p class="section-intro">Each layer is molded or printed on its own and then stacked, so a damaged part can be swapped without rebuilding the sensor.</p>
+    <div class="senses">
+      <article class="sense m-normal">
+        <h3>Normal force</h3>
+        <p>Pressing the silicone moves five embedded magnets toward five single-axis Hall-effect sensors. Their readings give how hard and where the surface is pressed.</p>
+        <dl>
+          <dt>Range</dt><dd>6 N at a point, over 12 N across the surface</dd>
+          <dt>Sensors</dt><dd>5 × TI DRV5056</dd>
+        </dl>
+      </article>
+      <article class="sense m-shear">
+        <h3>Shear force</h3>
+        <p>When something drags across the surface, the silicone pushes against the frame walls. A piezoresistive film on each wall turns that push into a sideways force in two directions.</p>
+        <dl>
+          <dt>Range</dt><dd>±10 N on both axes</dd>
+          <dt>Sensors</dt><dd>4 film piezoresistors</dd>
+        </dl>
+      </article>
+      <article class="sense m-temp">
+        <h3>Temperature</h3>
+        <p>A thermistor reads the surface temperature while a heating wire underneath warms it. The controller switches and modulates the heater to hold the surface steady.</p>
+        <dl>
+          <dt>Holds</dt><dd>30–34 °C, 33 °C by default</dd>
+          <dt>Accuracy</dt><dd>0.23 °C mean error after calibration</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WARM ============ -->
+<section class="section section-split">
+  <div class="wrap split">
+    <div class="split-text">
+      <h2 class="section-head">Warm to the touch</h2>
+      <p>Most tactile sensors sit at room temperature. Bio-Skin heats itself to about the temperature of a human fingertip, for two reasons.</p>
+      <p>Robots that work next to people should not feel cold to the touch. And because the surface starts warm, the rate it cools on contact says what it touched. Metal pulls the surface down to 29 °C within seconds. Plastic drops to about 31.6 °C and recovers. Cardboard and cloth barely change it.</p>
+    </div>
+    <figure class="split-media thermal-pair">
+      <img src="media/img/thermal-warm.jpg" alt="Thermal camera image of a Bio-Skin sensor holding about 33 °C" loading="lazy">
+      <img src="media/img/hand-thermal.jpg" alt="Thermal image of a robot hand: the fingertip with Bio-Skin reads 32.1 °C while other fingertips are cold" loading="lazy">
+      <figcaption>Thermal camera views. Right: the one fingertip fitted with Bio-Skin reads 32.1 °C.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CROSS CHECK ============ -->
+<section class="section">
+  <div class="wrap split split-rev">
+    <figure class="split-media">
+      <video src="media/video/interference.mp4" poster="media/video/interference.jpg" muted loop playsinline preload="none" data-autoplay></video>
+      <figcaption>A magnet waved near the sensor. The ratio jumps the moment the field changes (3× speed).</figcaption>
+    </figure>
+    <div class="split-text">
+      <h2 class="section-head">It notices when its readings are off</h2>
+      <p>Normal force comes from magnets and shear force comes from resistive films, so a stray magnetic field affects one and not the other. Bio-Skin tracks the ratio between the two. When a press is genuine the ratio settles. When a nearby motor or magnet disturbs the Hall sensors, the ratio fails to settle, and the software can flag the data instead of trusting it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HANDS ============ -->
+<section class="section section-tint">
+  <div class="wrap">
+    <h2 class="section-head">Made to fit robot hands</h2>
+    <p class="section-intro">The frame mounts directly on the Allegro Hand and the LEAP Hand. The layered design scales to other sizes.</p>
+    <div class="hands">
+      <figure class="hands-video">
+        <video src="media/video/leap-hand.mp4" poster="media/video/leap-hand.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <figcaption>Four Bio-Skins on a LEAP Hand, all streaming at once.</figcaption>
+      </figure>
+      <figure><img src="media/img/allegro.jpg" alt="Allegro Hand with Bio-Skin sensors on the fingertips" loading="lazy"><figcaption>Allegro Hand</figcaption></figure>
+      <figure><img src="media/img/coin.jpg" alt="Bio-Skin next to a US quarter for scale" loading="lazy"><figcaption>Next to a US quarter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMOS ============ -->
+<section id="demos" class="section">
+  <div class="wrap">
+    <h2 class="section-head">See it work</h2>
+    <figure class="demo-main">
+      <video src="media/video/overview.mp4" poster="media/video/overview.jpg" controls playsinline preload="none"></video>
+      <figcaption>Overview: design, calibration and tests, with narration.</figcaption>
+    </figure>
+    <div class="demo-grid">
+      <figure>
+        <video src="media/video/grasping.mp4" poster="media/video/grasping.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <figcaption><strong>Grasping.</strong> Force maps live while an Allegro Hand holds a ball and a bottle.</figcaption>
+      </figure>
+      <figure>
+        <video src="media/video/material.mp4" poster="media/video/material.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <figcaption><strong>Material recognition.</strong> Metal, plastic, paper and cloth cool the surface at different rates.</figcaption>
+      </figure>
+      <figure>
+        <video src="media/video/retention.mp4" poster="media/video/retention.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <figcaption><strong>Contact temperature.</strong> After a 10 s hold, the spot Bio-Skin touched is warm like the spot a finger touched. A bare rubber fingertip leaves none.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECS ============ -->
+<section id="specs" class="section section-tint">
+  <div class="wrap specs-wrap">
+    <h2 class="section-head">Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th scope="row">Footprint</th><td>26 × 26 mm board, 28 × 28 mm frame</td></tr>
+        <tr class="m-normal"><th scope="row">Normal force</th><td>Up to 6 N at a point, over 12 N across the surface</td></tr>
+        <tr class="m-shear"><th scope="row">Shear force</th><td>±10 N, two axes</td></tr>
+        <tr class="m-temp"><th scope="row">Temperature</th><td>Designed to sense −10 to 40 °C; holds 30–34 °C at 2 W</td></tr>
+        <tr><th scope="row">Accuracy</th><td>Force error as low as 0.26 N RMSE, R² above 0.96</td></tr>
+        <tr><th scope="row">Noise</th><td>About 3.8% of range</td></tr>
+        <tr><th scope="row">Channels</th><td>10: five normal, four shear, one temperature</td></tr>
+        <tr><th scope="row">Sampling</th><td>500 Hz for the full set</td></tr>
+        <tr><th scope="row">Electronics</th><td>ESP32-S3 with a CD74HC4067 multiplexer board</td></tr>
+        <tr><th scope="row">Connection</th><td>USB or Wi-Fi</td></tr>
+        <tr><th scope="row">Interference check</th><td>Yes, by cross-referencing normal and shear force</td></tr>
+        <tr><th scope="row">Materials cost</th><td>Under $10 per sensor</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ BUILD ============ -->
+<section id="build" class="section build">
+  <div class="wrap">
+    <h2 class="section-head">Build your own</h2>
+    <p class="section-intro">Molds, PCB files, firmware and the parts list are on GitHub. Expect 4 to 10 hours for a first build, most of it waiting for silicone to cure.</p>
+
+    <ol class="steps">
+      <li><img src="media/img/step1.jpg" alt="Three 3D-printed molds holding the thermistor, heating wire and magnets in silicone" loading="lazy"><h3>Mold the silicone layers</h3><p>Cast the thermistor, heating-wire and magnet layers in 3D-printed molds.</p></li>
+      <li><img src="media/img/step2.jpg" alt="Silicone layers being stacked into one body" loading="lazy"><h3>Join the layers</h3><p>Stack the heating wire, magnets and thermistor into one silicone body.</p></li>
+      <li><img src="media/img/step3.jpg" alt="Sensor PCB with Hall-sensor footprints and the FPC connector" loading="lazy"><h3>Solder the board</h3><p>Place the five Hall-effect sensors, passives and the flex connector.</p></li>
+      <li><img src="media/img/step4.jpg" alt="Piezoresistive film strips placed on the inside of the printed frame" loading="lazy"><h3>Line the frame</h3><p>Stick a piezoresistive film to each inner wall of the frame.</p></li>
+      <li><img src="media/img/step5.jpg" alt="Frame mounted on the PCB" loading="lazy"><h3>Mount the frame</h3><p>Press the frame onto the board and solder the four films.</p></li>
+      <li><img src="media/img/step6.jpg" alt="Finished Bio-Skin sensor with its flex cable" loading="lazy"><h3>Insert the body</h3><p>Solder the thermistor and heater leads, then seat the silicone in the frame.</p></li>
+    </ol>
+
+    <div class="build-cols">
+      <div class="bom">
+        <h3 class="small-head">Main parts, cost per sensor</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Hall-effect sensors</th><td>DRV5056A4QDBZR</td><td>$1.50</td></tr>
+            <tr><th scope="row">Controller share</th><td>ESP32-S3</td><td>$2.40</td></tr>
+            <tr><th scope="row">PCB</th><td>JLCPCB</td><td>$2.00</td></tr>
+            <tr><th scope="row">Magnets</th><td>Neodymium 5 × 2 mm</td><td>$1.00</td></tr>
+            <tr><th scope="row">Silicone</th><td>Dragon Skin 10 Fast</td><td>$0.50</td></tr>
+            <tr><th scope="row">Multiplexer</th><td>CD74HC4067M96</td><td>$0.35</td></tr>
+            <tr><th scope="row">Thermistor</th><td>100 kΩ NTC</td><td>$0.20</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Everything else is under $0.10 per part</th><td>≈ $8</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="build-links">
+        <h3 class="small-head">Get the files</h3>
+        <a class="btn" href="https://github.com/Intelligent-Dexterity-InDex-Lab/Open_Bio-Skin_Official">Open the GitHub repository</a>
+        <ul class="plain">
+          <li><strong>Hardware:</strong> molds (STL), sensor, shear and MUX board Gerbers, parts list</li>
+          <li><strong>Firmware:</strong> ESP32-S3 sampling, heater control and data streaming</li>
+          <li><strong>Licenses:</strong> hardware under CERN-OHL-S v2, software under AGPL-3.0</li>
+        </ul>
+        <p class="alt-link">Chinese tutorial: <a href="https://www.bilibili.com/video/BV1KD8Tz4ERr/">Bilibili</a></p>
+      </div>
+    </div>
+
+    <figure class="tutorial">
+      <div class="yt" data-yt="GShOp8S6hr8">
+        <button type="button" class="yt-play" aria-label="Play the build tutorial video">
+          <img src="media/video/tutorial.jpg" alt="" loading="lazy">
+          <span>Play the build tutorial</span>
+        </button>
+      </div>
+      <figcaption>Step-by-step build tutorial (6 min, YouTube).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PAPER ============ -->
+<section id="paper" class="section paper">
+  <div class="wrap paper-wrap">
+    <h2 class="section-head">Paper</h2>
+    <p class="paper-title"><a href="https://doi.org/10.1109/IROS60139.2025.11246501">Bio-Skin: A Cost-Effective Thermostatic Tactile Sensor with Multi-Modal Force and Temperature Detection</a></p>
+    <p class="paper-venue">2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Hangzhou, pp. 10394–10399</p>
+
+    <ul class="authors">
+      <li><span class="a-name">Haoran Guo</span><span class="a-aff">Oklahoma State University</span></li>
+      <li><span class="a-name">Haoyang Wang</span><span class="a-aff">Oklahoma State University</span></li>
+      <li><span class="a-name">Zhengxiong Li</span><span class="a-aff">University of Colorado Denver</span></li>
+      <li><span class="a-name"><a href="https://www.lingfengtao.com">Lingfeng Tao</a></span><span class="a-aff">Kennesaw State University</span></li>
+    </ul>
+
+    <div class="bibtex">
+      <div class="bibtex-bar"><h3 class="small-head">BibTeX</h3><button type="button" class="btn btn-small btn-ghost" id="copy-bib">Copy</button></div>
+<pre id="bib">@inproceedings{guo2025bio,
+  title     = {Bio-Skin: A Cost-Effective Thermostatic Tactile Sensor
+               with Multi-Modal Force and Temperature Detection},
+  author    = {Guo, Haoran and Wang, Haoyang and Li, Zhengxiong and Tao, Lingfeng},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {10394--10399},
+  year      = {2025},
+  doi       = {10.1109/IROS60139.2025.11246501}
+}</pre>
+    </div>
+    <p class="funding">Supported by the U.S. National Science Foundation under grants 2426469 and 2426470.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Bio-Skin is maintained by the <a href="https://www.lingfengtao.com">Intelligent Dexterity (InDex) Lab</a>, Department of Robotics and Mechatronics Engineering, Kennesaw State University.</p>
+    <p>Questions or collaboration: <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/model.js?v=1"></script>
+<script src="js/site.js?v=1" defer></script>
+</body>
+</html>
