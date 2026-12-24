@@ -6,7 +6,7 @@
   var MAIL = '<a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>';
   var ZH = {
     // navigation and hero
-    'Sensing': '感知', 'Demos': '演示', 'Specs': '参数', 'Build': '制作', 'Paper': '论文',
+    'Sensing': '感知', 'Demos': '演示', 'Specs': '参数', 'Build': '制作', 'Contact': '联系', 'Paper': '论文',
     'A fingertip tactile sensor that feels pressure, sliding force and temperature, and keeps its own surface warm like skin.':
       '装在机器人指尖的触觉传感器：能感知压力、滑动力和温度，表面还能像皮肤一样保持温热。',
     'Build your own': '自己动手做',
@@ -120,7 +120,17 @@
     'Step-by-step build tutorial (6 min, YouTube).':
       '分步制作教程（6 分钟，YouTube）。也可以在 <a href="https://www.bilibili.com/video/BV1KD8Tz4ERr/">Bilibili</a> 观看中文版。',
 
+    // contact form
+    'Contact us': '联系我们',
+    'Ask about sensors for your robot hand, 500 Hz and Wi-Fi firmware, or working together. Your message goes straight to Dr. Lingfeng Tao, who leads the project.':
+      '想为你的机器人手配传感器，需要 500 Hz 和 Wi-Fi 固件，或者希望合作，都可以留言。消息会直接发给项目负责人陶凌峰博士。',
+    'You can also write to <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>.': '也可以直接写邮件到 ' + MAIL + '。',
+    'Name': '姓名', 'Your email': '你的邮箱', 'Company or university (optional)': '公司或学校（选填）', 'Message': '留言',
+    'Send message': '发送留言',
+    'Messages are delivered by FormSubmit, a third-party form service.': '留言通过第三方表单服务 FormSubmit 转发。',
+
     // paper and footer
+    'Visits:': '访问次数：',
     '<strong>Contact:</strong> <a href="https://www.lingfengtao.com">Lingfeng Tao</a>, Kennesaw State University, <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>':
       '<strong>联系人：</strong><a href="https://www.lingfengtao.com">陶凌峰（Lingfeng Tao）</a>，肯尼索州立大学，' + MAIL,
     'Copy': '复制',
@@ -159,7 +169,7 @@
   var titleEn = document.title, descEn = desc.content;
   var texts = [], attrs = [];
 
-  document.querySelectorAll('nav a, main p, main a.btn, main button:not([data-layer]), label, .model-controls span, .layer-list span, .legend span, h2, h3, dt, dd, figcaption, th, td, .plain li, .yt-play span, footer p')
+  document.querySelectorAll('nav a, main p, main a.btn, main button:not([data-layer]), label, .model-controls span, .layer-list span, .legend span, h2, h3, dt, dd, figcaption, th, td, .plain li, .yt-play span, footer p, .visits-label')
     .forEach(function (el) {
       var zh = ZH[el.innerHTML.replace(/\s+/g, ' ').trim()];
       if (zh) { texts.push([el, el.innerHTML, zh]); }
