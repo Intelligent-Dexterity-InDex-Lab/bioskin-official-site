@@ -50,7 +50,6 @@
   --footer: #0d1311;
   color-scheme: dark;
 }
-[data-theme="dark"] .steps img { background: #eef2f1; padding: 6px; }
 [data-theme="dark"] .demo-grid video { border-color: transparent; }
 .theme-toggle {
   all: unset; box-sizing: border-box; cursor: pointer;
@@ -229,12 +228,15 @@ figure img, figure video { border-radius: var(--radius); width: 100%; background
 .split { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .split-rev { grid-template-columns: 6fr 5fr; }
 .split-text p { max-width: 58ch; }
-.thermal-pair { display: grid; grid-template-columns: 1fr 1.07fr; gap: 12px; align-items: end; }
+.thermal-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.thermal-pair img { aspect-ratio: 1; object-fit: cover; }
 .thermal-pair figcaption { grid-column: 1 / -1; margin-top: 0; }
 
 /* hands */
-.hands { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; align-items: start; }
-.hands img { aspect-ratio: 4 / 5; object-fit: cover; }
+/* column widths match each file's aspect ratio, so all three share one height */
+.hands { display: grid; grid-template-columns: 1.6fr 1.332fr 1.166fr; gap: 16px; align-items: start; }
+.hands img { aspect-ratio: 1.332; object-fit: cover; }
+.hands figure:last-child img { aspect-ratio: 1.166; }
 .hands-video video { aspect-ratio: 16 / 10; object-fit: cover; }
 
 /* demos */
@@ -259,7 +261,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px;
 }
 .steps li { counter-increment: step; }
-.steps img { height: 150px; width: 100%; object-fit: contain; object-position: left center; margin-bottom: 14px; }
+.steps img { width: 100%; height: auto; aspect-ratio: 12 / 5; border-radius: var(--radius); margin-bottom: 14px; }
 .steps h3 { font-size: 18px; font-weight: 700; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
 .steps h3::before {
   content: counter(step); font-variation-settings: "wdth" 125; font-weight: 800;
@@ -333,6 +335,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
   .split-rev .split-media { order: 2; }
   .hands { grid-template-columns: 1fr 1fr; }
   .hands-video { grid-column: 1 / -1; }
+  .hands img, .hands figure:last-child img { aspect-ratio: 5 / 4; }
   .steps { grid-template-columns: 1fr 1fr; }
   .authors { grid-template-columns: 1fr 1fr; }
 }
@@ -342,5 +345,4 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
   .site-header nav { display: none; }
   .site-header .header-right { margin-left: auto; }
   .steps { grid-template-columns: 1fr; }
-  .steps img { height: 130px; }
 }

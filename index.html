@@ -17,7 +17,7 @@
 if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.min.js",
@@ -130,8 +130,8 @@ document.documentElement.dataset.theme=t;})();
         <video src="media/video/leap-hand.mp4" poster="media/video/leap-hand.jpg" muted loop playsinline preload="none" data-autoplay></video>
         <figcaption>Four Bio-Skins on a LEAP Hand, all streaming at once.</figcaption>
       </figure>
-      <figure><img src="media/img/allegro.jpg" alt="Allegro Hand with Bio-Skin sensors on the fingertips" loading="lazy"><figcaption>Allegro Hand</figcaption></figure>
-      <figure><img src="media/img/coin.jpg" alt="Bio-Skin next to a US quarter for scale" loading="lazy"><figcaption>Next to a US quarter</figcaption></figure>
+      <figure><img src="media/img/leap.jpg" alt="LEAP Hand with Bio-Skin sensors on the fingertips" loading="lazy"><figcaption>LEAP Hand with Bio-Skin fingertips</figcaption></figure>
+      <figure><img src="media/img/coin.jpg?v=2" alt="Bio-Skin next to a US quarter for scale" loading="lazy"><figcaption>Next to a US quarter</figcaption></figure>
     </div>
   </div>
 </section>
@@ -145,8 +145,8 @@ document.documentElement.dataset.theme=t;})();
       <p>Robots that work next to people should not feel cold to the touch. And because the surface starts warm, the rate it cools on contact says what it touched. Metal pulls the surface down to 29 °C within seconds. Plastic drops to about 31.6 °C and recovers. Cardboard and cloth barely change it.</p>
     </div>
     <figure class="split-media thermal-pair">
-      <img src="media/img/thermal-warm.jpg" alt="Thermal camera image of a Bio-Skin sensor holding about 33 °C" loading="lazy">
-      <img src="media/img/hand-thermal.jpg" alt="Thermal image of a robot hand: the fingertip with Bio-Skin reads 32.1 °C while other fingertips are cold" loading="lazy">
+      <img src="media/img/thermal-warm.jpg" alt="Thermal camera image of a Bio-Skin sensor with its surface between 33.7 and 36.2 °C" loading="lazy">
+      <img src="media/img/hand-thermal.jpg?v=2" alt="Thermal image of a robot hand: the fingertip with Bio-Skin reads 32.1 °C while other fingertips are cold" loading="lazy">
       <figcaption>Thermal camera views. Right: the one fingertip fitted with Bio-Skin reads 32.1 °C.</figcaption>
     </figure>
   </div>
@@ -217,15 +217,15 @@ document.documentElement.dataset.theme=t;})();
 <section id="build" class="section build">
   <div class="wrap">
     <h2 class="section-head">Build your own</h2>
-    <p class="section-intro">Molds, PCB files, firmware and the parts list are on GitHub. Expect 4 to 10 hours for a first build, most of it waiting for silicone to cure.</p>
+    <p class="section-intro">Molds, PCB files, firmware and the parts list are on GitHub. Expect 4 to 10 hours of labor per sensor.</p>
 
     <ol class="steps">
-      <li><img src="media/img/step1.jpg" alt="Three 3D-printed molds holding the thermistor, heating wire and magnets in silicone" loading="lazy"><h3>Mold the silicone layers</h3><p>Cast the thermistor, heating-wire and magnet layers in 3D-printed molds.</p></li>
-      <li><img src="media/img/step2.jpg" alt="Silicone layers being stacked into one body" loading="lazy"><h3>Join the layers</h3><p>Stack the heating wire, magnets and thermistor into one silicone body.</p></li>
-      <li><img src="media/img/step3.jpg" alt="Sensor PCB with Hall-sensor footprints and the FPC connector" loading="lazy"><h3>Solder the board</h3><p>Place the five Hall-effect sensors, passives and the flex connector.</p></li>
-      <li><img src="media/img/step4.jpg" alt="Piezoresistive film strips placed on the inside of the printed frame" loading="lazy"><h3>Line the frame</h3><p>Stick a piezoresistive film to each inner wall of the frame.</p></li>
-      <li><img src="media/img/step5.jpg" alt="Frame mounted on the PCB" loading="lazy"><h3>Mount the frame</h3><p>Press the frame onto the board and solder the four films.</p></li>
-      <li><img src="media/img/step6.jpg" alt="Finished Bio-Skin sensor with its flex cable" loading="lazy"><h3>Insert the body</h3><p>Solder the thermistor and heater leads, then seat the silicone in the frame.</p></li>
+      <li><img src="media/img/step1.jpg?v=2" alt="Three 3D-printed molds holding the thermistor, heating wire and magnets in silicone" loading="lazy"><h3>Mold the silicone layers</h3><p>Cast the thermistor, heating-wire and magnet layers in 3D-printed molds.</p></li>
+      <li><img src="media/img/step2.jpg?v=2" alt="Silicone layers being stacked into one body" loading="lazy"><h3>Join the layers</h3><p>Stack the heating wire, magnets and thermistor into one silicone body.</p></li>
+      <li><img src="media/img/step3.jpg?v=2" alt="Sensor PCB with Hall-sensor footprints and the FPC connector" loading="lazy"><h3>Solder the board</h3><p>Place the five Hall-effect sensors, passives and the flex connector.</p></li>
+      <li><img src="media/img/step4.jpg?v=2" alt="Piezoresistive film strips placed on the inside of the printed frame" loading="lazy"><h3>Line the frame</h3><p>Stick a piezoresistive film to each inner wall of the frame.</p></li>
+      <li><img src="media/img/step5.jpg?v=2" alt="Frame mounted on the PCB" loading="lazy"><h3>Mount the frame</h3><p>Press the frame onto the board and solder the four films.</p></li>
+      <li><img src="media/img/step6.jpg?v=2" alt="Finished Bio-Skin sensor with its flex cable" loading="lazy"><h3>Insert the body</h3><p>Solder the thermistor and heater leads, then seat the silicone in the frame.</p></li>
     </ol>
 
     <div class="build-cols">
