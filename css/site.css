@@ -254,6 +254,8 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .specs th { font-weight: 600; width: 38%; padding-right: 20px; }
 .specs tr[class] th { box-shadow: inset 4px 0 0 var(--mc); padding-left: 14px; }
 
+.spec-note { font-size: 15px; color: var(--ink-2); margin: 16px 0 0; }
+
 /* build */
 .build { background: var(--build-bg); }
 .steps {
