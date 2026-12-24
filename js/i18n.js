@@ -131,8 +131,6 @@
 
     // paper and footer
     'Visits:': '访问次数：',
-    '<strong>Contact:</strong> <a href="https://www.lingfengtao.com">Lingfeng Tao</a>, Kennesaw State University, <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>':
-      '<strong>联系人：</strong><a href="https://www.lingfengtao.com">陶凌峰（Lingfeng Tao）</a>，肯尼索州立大学，' + MAIL,
     'Copy': '复制',
     'Supported by the U.S. National Science Foundation under grants 2426469 and 2426470.':
       '本研究由美国国家科学基金会（NSF）资助，项目编号 2426469 和 2426470。',
