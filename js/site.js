@@ -61,7 +61,7 @@
     });
   }
 
-  // Contact form: sent in the background through FormSubmit. Without JavaScript
+  // Contact form: sent in the background through Web3Forms. Without JavaScript
   // the form still posts normally to the same service.
   var form = document.getElementById('contact-form');
   if (form) {
@@ -84,11 +84,11 @@
       ev.preventDefault();
       if (send.disabled) { return; }
       var data = Object.fromEntries(new FormData(form));
-      data._replyto = data.email;
+      data.replyto = data.email;
       data.page_language = document.documentElement.lang;
       send.disabled = true;
       show('sending');
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)

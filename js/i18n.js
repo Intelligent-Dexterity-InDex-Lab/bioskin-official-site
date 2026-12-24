@@ -127,7 +127,7 @@
     'You can also write to <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>.': '也可以直接写邮件到 ' + MAIL + '。',
     'Name': '姓名', 'Your email': '你的邮箱', 'Company or university (optional)': '公司或学校（选填）', 'Message': '留言',
     'Send message': '发送留言',
-    'Messages are delivered by FormSubmit, a third-party form service.': '留言通过第三方表单服务 FormSubmit 转发。',
+    'Messages are delivered by Web3Forms, a third-party form service.': '留言通过第三方表单服务 Web3Forms 转发。',
 
     // paper and footer
     'Visits:': '访问次数：',

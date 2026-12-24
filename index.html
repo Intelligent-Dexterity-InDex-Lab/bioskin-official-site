@@ -282,18 +282,19 @@ document.documentElement.dataset.theme=t;})();
       <p>Ask about sensors for your robot hand, 500 Hz and Wi-Fi firmware, or working together. Your message goes straight to Dr. Lingfeng Tao, who leads the project.</p>
       <p>You can also write to <a href="mailto:ltao2@kennesaw.edu">ltao2@kennesaw.edu</a>.</p>
     </div>
-    <form id="contact-form" class="contact-form" action="https://formsubmit.co/ltao2@kennesaw.edu" method="POST">
+    <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
       <div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
       <div class="field field-wide"><label for="cf-org">Company or university (optional)</label><input id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="200"></div>
       <div class="field field-wide"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="6" maxlength="5000" required></textarea></div>
-      <input type="hidden" name="_subject" value="Bio-Skin website message">
-      <input type="hidden" name="_template" value="table">
-      <input class="field-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="066b3466-dd51-4935-afc3-62272296e773">
+      <input type="hidden" name="subject" value="Bio-Skin website message">
+      <input type="hidden" name="from_name" value="Bio-Skin website">
+      <input class="field-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field-wide form-end">
         <button type="submit" class="btn">Send message</button>
         <p id="form-status" class="form-status" role="status"></p>
-        <p class="form-note">Messages are delivered by FormSubmit, a third-party form service.</p>
+        <p class="form-note">Messages are delivered by Web3Forms, a third-party form service.</p>
       </div>
     </form>
   </div>
@@ -332,9 +333,9 @@ document.documentElement.dataset.theme=t;})();
   </div>
 </footer>
 
-<script src="js/i18n.js?v=3"></script>
+<script src="js/i18n.js?v=4"></script>
 <script type="module" src="js/model.js?v=2"></script>
-<script src="js/site.js?v=4" defer></script>
+<script src="js/site.js?v=5" defer></script>
 <script src="js/visits.js?v=1" defer></script>
 </body>
 </html>
