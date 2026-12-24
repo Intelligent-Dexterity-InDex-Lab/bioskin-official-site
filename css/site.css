@@ -100,7 +100,7 @@ h1 {
   letter-spacing: -0.035em;
   margin: 0 0 24px;
 }
-.lede { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; margin: 0 0 10px; max-width: 30ch; }
+.lede { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; margin: 0 0 24px; max-width: 30ch; }
 .lede-2 { color: var(--ink-2); margin: 0 0 24px; max-width: 34ch; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
 
@@ -226,7 +226,6 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .bom tbody tr:first-child th, .bom tbody tr:first-child td { border-top: 1px solid var(--ink); }
 .bom th { font-weight: 600; }
 .bom td { color: var(--ink-2); }
-.bom td:last-child { text-align: right; color: var(--ink); font-weight: 600; }
 .bom tfoot th { font-weight: 400; color: var(--ink-2); font-size: 14px; border-bottom: none; }
 .bom tfoot td { font-size: 20px; font-weight: 800; border-bottom: none; }
 .build-links .btn { margin-bottom: 18px; }

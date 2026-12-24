@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bio-Skin | Open-source thermostatic tactile sensor</title>
-<meta name="description" content="Bio-Skin is a low-cost, open-source tactile sensor for robot hands that measures normal force, shear force and temperature, and keeps its surface at skin temperature.">
+<meta name="description" content="Bio-Skin is an open-source tactile sensor for robot hands that measures normal force, shear force and temperature, and keeps its surface at skin temperature.">
 <meta property="og:title" content="Bio-Skin: open-source thermostatic tactile sensor">
-<meta property="og:description" content="Normal force, shear force and temperature in one 26 mm module. Under $10 in materials.">
+<meta property="og:description" content="Normal force, shear force and temperature in one 26 mm module.">
 <meta property="og:image" content="media/img/exploded-render.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.min.js",
@@ -41,7 +41,6 @@
   <div class="hero-copy">
     <h1>Bio-Skin</h1>
     <p class="lede">A fingertip tactile sensor that feels pressure, sliding force and temperature, and keeps its own surface warm like skin.</p>
-    <p class="lede-2">Open hardware for robot hands, built from under $10 of parts.</p>
     <div class="hero-actions">
       <a class="btn" href="#build">Build your own</a>
       <a class="btn btn-ghost" href="#demos">Watch the overview</a>
@@ -198,7 +197,6 @@
         <tr><th scope="row">Electronics</th><td>ESP32-S3 with a CD74HC4067 multiplexer board</td></tr>
         <tr><th scope="row">Connection</th><td>USB or Wi-Fi</td></tr>
         <tr><th scope="row">Interference check</th><td>Yes, by cross-referencing normal and shear force</td></tr>
-        <tr><th scope="row">Materials cost</th><td>Under $10 per sensor</td></tr>
       </tbody>
     </table>
   </div>
@@ -221,18 +219,17 @@
 
     <div class="build-cols">
       <div class="bom">
-        <h3 class="small-head">Main parts, cost per sensor</h3>
+        <h3 class="small-head">Main parts</h3>
         <table>
           <tbody>
-            <tr><th scope="row">Hall-effect sensors</th><td>DRV5056A4QDBZR</td><td>$1.50</td></tr>
-            <tr><th scope="row">Controller share</th><td>ESP32-S3</td><td>$2.40</td></tr>
-            <tr><th scope="row">PCB</th><td>JLCPCB</td><td>$2.00</td></tr>
-            <tr><th scope="row">Magnets</th><td>Neodymium 5 × 2 mm</td><td>$1.00</td></tr>
-            <tr><th scope="row">Silicone</th><td>Dragon Skin 10 Fast</td><td>$0.50</td></tr>
-            <tr><th scope="row">Multiplexer</th><td>CD74HC4067M96</td><td>$0.35</td></tr>
-            <tr><th scope="row">Thermistor</th><td>100 kΩ NTC</td><td>$0.20</td></tr>
+            <tr><th scope="row">Hall-effect sensors</th><td>DRV5056A4QDBZR</td></tr>
+            <tr><th scope="row">Controller</th><td>ESP32-S3</td></tr>
+            <tr><th scope="row">PCB</th><td>JLCPCB</td></tr>
+            <tr><th scope="row">Magnets</th><td>Neodymium 5 × 2 mm</td></tr>
+            <tr><th scope="row">Silicone</th><td>Dragon Skin 10 Fast</td></tr>
+            <tr><th scope="row">Multiplexer</th><td>CD74HC4067M96</td></tr>
+            <tr><th scope="row">Thermistor</th><td>100 kΩ NTC</td></tr>
           </tbody>
-          <tfoot><tr><th scope="row" colspan="2">Everything else is under $0.10 per part</th><td>≈ $8</td></tr></tfoot>
         </table>
       </div>
       <div class="build-links">
